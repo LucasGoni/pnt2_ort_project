@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Calendar from "../../components/Calendar/Calendar";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import usePlanAlumno from "./usePlanAlumno";
 import "./PlanCalendario.css";
 

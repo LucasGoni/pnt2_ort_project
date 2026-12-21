@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "../../App.css";
 import "./EntrenadorRutinas.css";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { agregarEjercicioARutina, crearRutina, getRutinasByEntrenador } from "../../services/rutinasServices.js";
 import { crearEjercicio, getEjercicios } from "../../services/ejerciciosService.js";
 import BackButton from "../../components/BackButton.jsx";
@@ -168,7 +168,8 @@ export default function EntrenadorRutinas() {
         videoUrl: ""
       });
       setEjercicios(prev => [nuevo, ...prev]);
-      setEjercicioNuevo({ nombre: "", descripcion: "" });
+      setEjercicioNuevo({ nombre: "", descripcion: "" });
+
       if (expandedId) {
         setFormsEjercicio(prev => ({
           ...prev,

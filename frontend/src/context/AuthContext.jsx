@@ -1,8 +1,8 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { AuthContext } from "./auth-context";
 import authService from "../services/authService";
 import storage from "../services/storage";
 
-const AuthContext = createContext();
 
 const isTokenValid = (authData) => {
   if (!authData?.token) return false;
@@ -118,14 +118,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth debe ser usado dentro de un AuthProvider");
-  }
-
-  return context;
 }

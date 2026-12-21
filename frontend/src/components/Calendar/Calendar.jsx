@@ -1,10 +1,10 @@
 
-import React, { useMemo } from "react";
+import React from "react";
 import { Calendar as RBCalendar, dateFnsLocalizer } from "react-big-calendar";
 import { format, parse, startOfWeek, getDay } from "date-fns";
 import { es } from "date-fns/locale";
 import "react-big-calendar/lib/css/react-big-calendar.css";
-import "./Calendar.css"; 
+import "./Calendar.css";
 
 const locales = { es };
 const localizer = dateFnsLocalizer({
@@ -17,7 +17,6 @@ const localizer = dateFnsLocalizer({
 
 
 export default function Calendar({
-  mode = "alumno",
   events,
   defaultView = "month",
 }) {
@@ -32,7 +31,8 @@ export default function Calendar({
         endAccessor="end"
         defaultView={defaultView}
         popup // <- habilita el popup “+N más”
-        toolbar // toolbar con Mes/Semana/Día
+        toolbar // toolbar con Mes/Semana/Día
+
         messages={{
           month: "Mes",
           week: "Semana",

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
 import "../../App.css";
 import DataList from "../../components/DataList"; // 👈 nuevo import (usa index.jsx)
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import {
   asignarAlumnoAEntrenador,
   desasignarAlumno,
@@ -10,7 +11,8 @@ import {
 } from "../../services/alumnosServices.js"; // 👈 ajustá el nombre al de tu servicio real
 import BackButton from "../../components/BackButton.jsx";
 
-export default function EntrenadorAlumnos() {
+export default function EntrenadorAlumnos() {
+
   const { user } = useAuth();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -37,7 +39,8 @@ export default function EntrenadorAlumnos() {
   };
 
   useEffect(() => {
-    let alive = true;
+    let alive = true;
+
     if (!user?.id) {
       setLoading(false);
       return () => {
@@ -134,7 +137,8 @@ export default function EntrenadorAlumnos() {
   const handleAsignar = async (alumnoId) => {
     setAssigningId(alumnoId);
     try {
-      await asignarAlumnoAEntrenador(alumnoId);
+      await asignarAlumnoAEntrenador(alumnoId);
+
       const [mios, todos] = await Promise.all([
         getAlumnosByEntrenador(user.id),
         getAlumnosDisponibles(),

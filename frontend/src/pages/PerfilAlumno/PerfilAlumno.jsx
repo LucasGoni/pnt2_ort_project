@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./PerfilAlumno.css";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import authService from "../../services/authService";
 import BackButton from "../../components/BackButton.jsx";
 

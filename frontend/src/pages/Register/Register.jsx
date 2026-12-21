@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { AUTH_ERRORS } from "../../constants/authErrors";
 import { getHomePath } from "../../utils/navigation";
 import "./Register.css";

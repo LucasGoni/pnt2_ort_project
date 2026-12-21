@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import DataList from "../../components/DataList";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import usePlanAlumno from "../HomeAlumno/usePlanAlumno";
 import "../Calendar/CalendarPage.css";
 import BackButton from "../../components/BackButton.jsx";

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import { getAlumnosAll } from "../../services/alumnosServices.js";
 import { getRutinasByEntrenador } from "../../services/rutinasServices.js";
 import { crearPlanGeneral, listarPlanes, eliminarPlan, asignarPlanBase } from "../../services/planesService.js";

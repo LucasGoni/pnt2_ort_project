@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./Progreso.css";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import storage from "../../services/storage";
 import usePlanAlumno from "../HomeAlumno/usePlanAlumno";
 import BackButton from "../../components/BackButton.jsx";
@@ -34,7 +34,7 @@ export default function Progreso() {
         try {
           const parsed = JSON.parse(stored);
           setEntries(Array.isArray(parsed) ? parsed : []);
-        } catch (_e) {
+        } catch {
           setEntries([]);
         }
       }
@@ -95,7 +95,7 @@ export default function Progreso() {
   const pesoMin = entries.reduce((min, e) => (min === null || e.peso < min ? e.peso : min), null);
   const pesoMax = entries.reduce((max, e) => (max === null || e.peso > max ? e.peso : max), null);
   const entriesSortedAsc = [...entries].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
-  const chartData = useMemo(() => {
+  const _chartData = useMemo(() => {
     if (!entriesSortedAsc.length) return null;
     const min = pesoMin ?? 0;
     const max = pesoMax ?? min;
@@ -112,10 +112,10 @@ export default function Progreso() {
     });
     return { points, min, max };
   }, [entriesSortedAsc, pesoMin, pesoMax]);
-  const firstDate =
+  const _firstDate =
     entriesSortedAsc[0]?.fecha &&
     new Date(entriesSortedAsc[0].fecha).toLocaleDateString("es-AR", { month: "short", year: "numeric" });
-  const lastDate =
+  const _lastDate =
     entriesSortedAsc[entriesSortedAsc.length - 1]?.fecha &&
     new Date(entriesSortedAsc[entriesSortedAsc.length - 1].fecha).toLocaleDateString("es-AR", { month: "short", year: "numeric" });
 

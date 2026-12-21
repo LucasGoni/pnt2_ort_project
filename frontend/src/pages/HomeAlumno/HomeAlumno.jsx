@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import MiRutina from "./MiRutina";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import LogoutButton from "../../components/LogoutButton";
 import "./HomeAlumno.css";
 

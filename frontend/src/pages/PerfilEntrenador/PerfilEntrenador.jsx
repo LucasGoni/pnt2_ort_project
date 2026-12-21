@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./PerfilEntrenador.css";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 import authService from "../../services/authService";
 import BackButton from "../../components/BackButton.jsx";
 
@@ -9,13 +9,15 @@ export default function PerfilEntrenador() {
   const [nombre, setNombre] = useState("");
   const [apellido, setApellido] = useState("");
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState("");
+
   useEffect(() => {
     async function cargarDatos() {
       if (user) {
         setNombre(user.nombre || "");
         setApellido(user.apellido || "");
-      } else {
+      } else {
+
         try {
           const data = await authService.getCurrentUser();
           if (data?.user) {

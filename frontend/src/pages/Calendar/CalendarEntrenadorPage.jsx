@@ -4,7 +4,7 @@ import Calendar from "../../components/Calendar/Calendar";
 import "./CalendarPage.css";
 import BackButton from "../../components/BackButton.jsx";
 import { listarPlanes } from "../../services/planesService";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 
 export default function CalendarEntrenadorPage() {
   const { user } = useAuth();
@@ -101,7 +101,7 @@ export default function CalendarEntrenadorPage() {
         if (!alive) return;
         setEvents(evts);
         setError("");
-      } catch (err) {
+      } catch {
         if (!alive) return;
         setEvents([]);
         setError("No pudimos cargar tus asignaciones.");
